@@ -116,6 +116,26 @@ $$('a', sheet).forEach((a) => a.addEventListener('click', () => setMenu(false)))
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); toggle.focus(); } });
 
 /* ── Titular rotativo del hero ─────────────────────────────────── */
+/* ── Titulares: acerca el punto y la coma a la palabra (Plus Jakarta Sans deja aire de más en tamaños grandes) ── */
+(() => {
+  const SEL = '.lp-hc__title, .h2, .h3, .closing__title, .faq__title, .demo__panel h3, .journey__panel h3';
+  document.querySelectorAll(SEL).forEach((root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (/[.,;:]/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const parts = node.nodeValue.split(/([.,;:])/);
+      if (parts.length < 2) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (/^[.,;:]$/.test(part)) { const s = document.createElement('span'); s.className = 'pt'; s.textContent = part; frag.append(s); }
+        else if (part) frag.append(part);
+      });
+      node.replaceWith(frag);
+    });
+  });
+})();
+
 const rotators = $$('.lp-rot').map((el) => ({ el, items: $$('.lp-rot__item', el), i: 0, paused: false }));
 function setHeadline(r, i) {
   r.i = i;

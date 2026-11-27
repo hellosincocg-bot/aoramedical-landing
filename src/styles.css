@@ -1730,3 +1730,6 @@ body { background: #082a3f; }
 .lp-foot__by { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; font-size: 13px; color: var(--on-dark-3); }
 .lp-foot__by span { display: inline-flex; align-items: center; gap: 10px; }
 .lp-foot__by img.aora-mini { height: 22px; width: auto; }
+
+/* Puntuación más pegada en titulares (ver main.js) */
+.pt { margin-left: -.09em; }
