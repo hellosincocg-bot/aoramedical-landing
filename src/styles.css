@@ -1829,3 +1829,15 @@ body { background: #082a3f; }
 .demo__perks { gap: 12px; padding-top: 18px; }
 .demo__perks li { padding-left: 24px; }
 .demo__perks li::before { top: 5px; }
+
+/* v2.3 · Fondos oscuros con los gradientes de marca aoraMedical */
+.hero__bg { background: #09324a url("/img/bg/gradiente-5.jpg") center / cover no-repeat; }
+.hero__glow { display: none; }
+#solucion { background: #09324a url("/img/bg/gradiente-1.jpg") center / cover no-repeat; }
+.demo.section--dark { background: #09324a url("/img/bg/gradiente-7.jpg") center / cover no-repeat; }
+.testi.section--dark, .md-price.section--dark { background: #09324a url("/img/bg/gradiente-9.jpg") center / cover no-repeat; }
+.closing { background: #09324a url("/img/bg/gradiente-1.jpg") center / cover no-repeat; }
+.flow__bg, .closing__bg { display: none; }
+.ent { background: #09324a url("/img/bg/gradiente-5.jpg") center / cover no-repeat; }
+.ent::after { display: none; }
+.small-unit { background: #09324a url("/img/bg/gradiente-11.jpg") center 62% / cover no-repeat; }
