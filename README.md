@@ -1,6 +1,6 @@
-# AoraMedical · Landing de captación
+# aoraMedical · Landing de captación
 
-Landing comercial de AoraMedical (una solución de SINCO Consulting Group) para médicos independientes, consultorios, centros médicos y clínicas en Venezuela. Conversión única: agendar el **Diagnóstico Operativo** sin costo.
+Landing comercial de aoraMedical (sistema modular desarrollado por Aora) para médicos independientes, consultorios, centros médicos y clínicas en Venezuela. Conversión única: agendar el **Diagnóstico Operativo** sin costo.
 
 ## Dos versiones en una sola página
 

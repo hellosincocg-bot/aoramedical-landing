@@ -36,11 +36,11 @@ const utm = Object.fromEntries([...new URLSearchParams(location.search)].filter(
 /* ── Versión de la página: general (centros y clínicas) o médico independiente ── */
 const AUD_META = {
   general: {
-    title: 'AoraMedical · Gestión médica y administrativa',
-    desc: 'AoraMedical une agenda, pacientes, cobros, consulta médica y gestión en una sola plataforma para clínicas, centros médicos, consultorios y médicos en Venezuela.',
+    title: 'aoraMedical · La medicina es Aora',
+    desc: 'aoraMedical une agenda, pacientes, cobros, consulta médica y gestión en una sola plataforma para clínicas, centros médicos, consultorios y médicos en Venezuela.',
   },
   medico: {
-    title: 'AoraMedical para médicos · Tu consultorio completo por $59,99 al mes',
+    title: 'aoraMedical para médicos · Tu consultorio completo por $59,99 al mes',
     desc: 'Por el precio de una consulta al mes: tu usuario de médico y el de tu secretaria. Agenda, historia clínica, récipes e informes con tu membrete, firma electrónica y presupuestos de cirugía. $59,99 + IVA. Promo trimestral: el tercer mes gratis. Anual: 2 meses gratis.',
   },
 };
@@ -285,8 +285,8 @@ function waLink(text) {
   const n = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : '';
 }
-const WA_DEFAULT = 'Hola, quiero agendar mi diagnóstico operativo de AoraMedical. Mi centro es: ';
-const WA_MEDICO = 'Hola, quiero información del plan de AoraMedical para médicos ($59,99 al mes + IVA). Mi especialidad es: ';
+const WA_DEFAULT = 'Hola, quiero agendar mi diagnóstico operativo de aoraMedical. Mi centro es: ';
+const WA_MEDICO = 'Hola, quiero información del plan de aoraMedical para médicos ($59,99 al mes + IVA). Mi especialidad es: ';
 $$('.js-wa').forEach((a) => {
   const href = waLink(a.dataset.wa === 'medico' ? WA_MEDICO : WA_DEFAULT);
   if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
@@ -390,7 +390,7 @@ form.addEventListener('submit', async (e) => {
   }
 
   const summary = [
-    state.cotizar ? 'Hola, quiero una cotización de AoraMedical y agendar mi Diagnóstico Operativo.' : 'Hola, quiero agendar mi Diagnóstico Operativo de AoraMedical.',
+    state.cotizar ? 'Hola, quiero una cotización de aoraMedical y agendar mi Diagnóstico Operativo.' : 'Hola, quiero agendar mi Diagnóstico Operativo de aoraMedical.',
     `Nombre: ${lead.nombre}`,
     `Centro: ${lead.centro} (${lead.perfil})`,
     `Cargo: ${lead.cargo} · Médicos: ${lead.medicos}`,
@@ -519,7 +519,7 @@ if (mdForm) {
       try { await fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) }); } catch { /* respaldo por WhatsApp */ }
     }
     const summary = [
-      'Hola, quiero activar mi plan de AoraMedical para médicos.',
+      'Hola, quiero activar mi plan de aoraMedical para médicos.',
       `Nombre: ${lead.nombre}`,
       `Especialidad: ${lead.especialidad}`,
       `Ciudad: ${lead.ciudad}`,
