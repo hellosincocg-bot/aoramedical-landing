@@ -201,7 +201,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.1rem);
   line-height: 0.98; letter-spacing: -0.048em; font-weight: 700;
 }
-.grad { background: linear-gradient(100deg, #ffffff 10%, var(--b-200) 55%, #aed0c9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad { background: linear-gradient(100deg, #fffdee 10%, #aed0c9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero__lead { margin-top: 24px; max-width: 34em; font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem); line-height: 1.6; color: var(--on-dark-2); }
 .hero__actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__meta { margin: 52px 0 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; border-top: 1px solid var(--p-line); padding-top: 22px; }
@@ -1206,8 +1206,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ══════════════ v1.4 · hero centrado, acentos, testimonios, footer ══════════════ */
 /* Acento del mensaje: degradado de marca, sutil */
-.hl { background: linear-gradient(92deg, #aed0c9 0%, #c9e3a6 50%, #e3ef26 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.section--white .hl, .section--soft .hl { background-image: linear-gradient(92deg, #09324a 0%, #1b6f81 75%, #2a8a8f 100%); }
+.hl { background: linear-gradient(92deg, #aed0c9 0%, #e3ef26 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section--white .hl, .section--soft .hl { background-image: linear-gradient(92deg, #09324a 0%, #1b6f81 100%); }
 .faq__title { text-align: center; }
 
 /* Hero centrado */
@@ -1665,7 +1665,7 @@ body[data-aud="medico"] [data-aud-show="general"] { display: none !important; }
 /* Tipografía: Plus Jakarta Sans (títulos Bold/ExtraBold, cuerpo Light) + Space Grotesk (subtítulos SemiBold, notas Light) */
 body { font-weight: 300; font-feature-settings: normal; font-optical-sizing: auto; }
 b, strong { font-weight: 700; }
-.lp-hc__title { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; }
+.lp-hc__title { font-weight: 800; }
 .h2, .closing__title, .faq__title { font-weight: 800; letter-spacing: -.032em; }
 .h3, .demo__panel h3, .journey__panel h3, h3 { font-weight: 700; letter-spacing: -.025em; }
 .btn, .nav__cta, .aud-switch button, .lp-chip, .nav__links a, .sheet a { font-family: var(--font); }
@@ -1686,9 +1686,7 @@ b, strong { font-weight: 700; }
 
 /* Hero: «Aora» resaltado y segunda línea */
 .aora-word { color: var(--sporty); -webkit-text-fill-color: var(--sporty); }
-.lp-rot__sub { display: block; margin-top: .28em; font-size: .5em; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--on-dark); }
 .lp-hc__title .lp-rot__item { max-width: 100%; }
-.lp-rot__item--long { font-size: .66em; line-height: 1.08; align-self: center; }
 .aora-word { margin-right: -.04em; }
 
 /* Fondos oscuros: degradado navy → teal (paleta aoraMedical) */
