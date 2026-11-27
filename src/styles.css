@@ -1830,14 +1830,32 @@ body { background: #082a3f; }
 .demo__perks li { padding-left: 24px; }
 .demo__perks li::before { top: 5px; }
 
-/* v2.3 · Fondos oscuros con los gradientes de marca aoraMedical */
-.hero__bg { background: #09324a url("/img/bg/gradiente-5.jpg") center / cover no-repeat; }
+/* v2.3 · Fondos oscuros: gradientes de marca aoraMedical hechos en CSS (réplica de gradient_aora_medical 1, 5, 7, 9 y 11) */
+:root {
+  --g1: radial-gradient(ellipse 42% 55% at 100% 100%, rgba(150, 205, 198, .85), rgba(0, 146, 158, .4) 45%, transparent 75%),
+        linear-gradient(135deg, #00334c 0%, #00405a 28%, #005c72 62%, #0a8e9a 100%);
+  --g5: radial-gradient(ellipse 20% 34% at 98% 36%, rgba(163, 212, 204, .85), rgba(110, 180, 182, .35) 55%, transparent 76%),
+        radial-gradient(ellipse 66% 100% at 100% 40%, rgba(0, 150, 161, .9), rgba(0, 110, 130, .6) 40%, rgba(0, 70, 95, .3) 65%, transparent 85%),
+        radial-gradient(ellipse 34% 50% at 0% 100%, rgba(10, 145, 156, .9), rgba(0, 100, 120, .4) 45%, transparent 72%),
+        linear-gradient(90deg, #00334c 0%, #002f49 45%, #00344d 100%);
+  --g7: radial-gradient(ellipse 30% 52% at 0% 32%, rgba(20, 162, 168, .9), rgba(0, 110, 128, .45) 50%, transparent 76%),
+        radial-gradient(ellipse 38% 42% at 46% 100%, rgba(0, 138, 150, .8), transparent 75%),
+        linear-gradient(180deg, #003e57 0%, #00455e 60%, #004a62 100%);
+  --g9: radial-gradient(ellipse 17% 26% at 1% 3%, rgba(140, 198, 194, .85), transparent 72%),
+        radial-gradient(ellipse 30% 46% at 78% 36%, rgba(0, 152, 163, .85), rgba(0, 120, 138, .4) 55%, transparent 80%),
+        radial-gradient(ellipse 28% 55% at 6% 32%, rgba(0, 140, 152, .65), transparent 75%),
+        linear-gradient(160deg, #006a7e 0%, #004c64 45%, #00435c 75%, #00334c 100%);
+  --g11: radial-gradient(ellipse 38% 130% at 32% -45%, rgba(160, 208, 202, .6), transparent 70%),
+         radial-gradient(ellipse 30% 150% at 100% -30%, rgba(0, 79, 103, .75), transparent 70%),
+         linear-gradient(180deg, #008c99 0%, #007a8c 100%);
+}
+.hero__bg { background: var(--g5); }
 .hero__glow { display: none; }
-#solucion { background: #09324a url("/img/bg/gradiente-1.jpg") center / cover no-repeat; }
-.demo.section--dark { background: #09324a url("/img/bg/gradiente-7.jpg") center / cover no-repeat; }
-.testi.section--dark, .md-price.section--dark { background: #09324a url("/img/bg/gradiente-9.jpg") center / cover no-repeat; }
-.closing { background: #09324a url("/img/bg/gradiente-1.jpg") center / cover no-repeat; }
+#solucion { background: var(--g1); }
+.demo.section--dark { background: var(--g7); }
+.testi.section--dark, .md-price.section--dark { background: var(--g9); }
+.closing { background: var(--g1); }
 .flow__bg, .closing__bg { display: none; }
-.ent { background: #09324a url("/img/bg/gradiente-5.jpg") center / cover no-repeat; }
+.ent { background: var(--g5); }
 .ent::after { display: none; }
-.small-unit { background: #09324a url("/img/bg/gradiente-11.jpg") center 62% / cover no-repeat; }
+.small-unit { background: var(--g11); }
