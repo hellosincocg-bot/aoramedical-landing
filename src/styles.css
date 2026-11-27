@@ -1823,3 +1823,6 @@ body { background: #082a3f; }
 .prof__link { justify-self: start; align-self: start; width: fit-content; margin-top: 18px; padding: 11px 20px; border-radius: 999px; background: #fff; color: var(--navy); text-decoration: none; font-size: 15px; transition: transform .3s var(--ease), background-color .2s; }
 .prof__link:hover { transform: translateY(-1px); background: var(--lime); }
 .lp-risk { border: 0; background: #1b6f81; color: var(--cream); padding: 16px 20px; }
+.ent__kicker { color: #fff; }
+.ent__promo { background: #fff; color: var(--navy); }
+.ent::after { background: radial-gradient(circle, rgba(174, 208, 201, .14), transparent 65%); }
