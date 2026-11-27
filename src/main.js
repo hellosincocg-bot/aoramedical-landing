@@ -41,7 +41,7 @@ const AUD_META = {
   },
   medico: {
     title: 'aoraMedical para médicos · Tu consultorio completo por $59,99 al mes',
-    desc: 'Por el precio de una consulta al mes: tu usuario de médico y el de tu secretaria. Agenda, historia clínica, récipes e informes con tu membrete, firma electrónica y presupuestos de cirugía. $59,99 + IVA. Promo trimestral: el tercer mes gratis. Anual: 2 meses gratis.',
+    desc: 'Por el precio de una consulta al mes: tu usuario de médico y el de tu secretaria. Agenda, historia clínica, récipes e informes con tu membrete, firma electrónica y presupuestos de cirugía. $59,99 + IVA al mes. Trimestral $159,99 y anual $599,99.',
   },
 };
 function audFromUrl() {
@@ -543,7 +543,7 @@ if (mdForm) {
       `Nombre: ${lead.nombre}`,
       `Especialidad: ${lead.especialidad}`,
       `Ciudad: ${lead.ciudad}`,
-      `Plan: ${({ 'Mensual': 'Mensual ($59,99/mes + IVA)', 'Trimestral (promo)': 'Trimestral promo ($119,98 + IVA por 3 meses; desde el 4.º mes $59,99/mes)', 'Anual': 'Anual ($599,90 + IVA, 2 meses gratis)' })[plan] || plan}`,
+      `Plan: ${({ 'Mensual': 'Mensual ($59,99/mes + IVA)', 'Trimestral': 'Trimestral ($159,99 + IVA por 3 meses)', 'Anual': 'Anual ($599,99 + IVA por 12 meses)' })[plan] || plan}`,
     ].join('\n');
     const waHref = waLink(summary);
     const btn = $('#mdWaConfirm');

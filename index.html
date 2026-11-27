@@ -77,7 +77,7 @@
       <a href="#md-demo">Demo en video</a>
       <a href="#md-incluye">Qué incluye</a>
       <a href="#md-dia">Un día con aoraMedical</a>
-      <a href="#md-precio">Precio y promo</a>
+      <a href="#md-precio">Precios y planes</a>
       <a href="#md-preguntas">Preguntas frecuentes</a>
       <a href="#md-activar">Activar mi plan</a>
       </div>
@@ -94,7 +94,7 @@
       <div class="wrap lp-hc">
         <p class="lp-badge reveal"><span class="dot"></span>Gestión médica y administrativa para clínicas, centros de salud, consultorios y médicos</p>
         <h1 class="lp-hc__title lp-rot reveal" style="--d:80ms" id="rot">
-          <span class="lp-rot__item is-on">La medicina es <span class="aora-word">Aora</span>. Toda tu operación médica <span class="hl">en un solo lugar.</span></span>
+          <span class="lp-rot__item is-on">La medicina es <span class="aora-word">Aora.</span><br class="br-lg" /> Toda tu operación médica <br class="br-lg" /><span class="hl">en un solo lugar.</span></span>
           <span class="lp-rot__item" aria-hidden="true">Tu información, <span class="aora-word">Aora</span> y donde estés. Sin Excel, sin cuadernos. <span class="hl">Menos papel, más medicina.</span></span>
         </h1>
         <p class="lp-hc__lead reveal" style="--d:160ms">aoraMedical une agenda, pacientes, cobros, consulta médica y gestión en una sola plataforma. En una sesión de diagnóstico sin costo te mostramos dónde tu operación pierde tiempo e ingresos, y cómo recuperarlos.</p>
@@ -333,10 +333,11 @@
       <div class="wrap">
         <div class="testi__head">
           <p class="eyebrow eyebrow--dark reveal"><span class="dot"></span>Míralo en acción</p>
-          <h2 class="h2 reveal">Así funciona aoraMedical, <span class="hl">de la cita a la firma.</span></h2>
+          <h2 class="h2 reveal">Así funciona aoraMedical, <span class="hl">de la cita al informe.</span></h2>
           <p class="testi__sub reveal">Grabado en el sistema real, con pacientes y médicos ficticios.</p>
         </div>
         <div class="demo__box reveal">
+          <div class="demo__side">
           <div class="demo__tabs" role="tablist" aria-label="Módulos en video">
             <button type="button" role="tab" class="demo__tab is-on" id="dt-agenda" aria-controls="dp-agenda" aria-selected="true" data-demo="agenda">
               <span class="demo__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Agenda médica</span><i class="demo__bar" aria-hidden="true"></i>
@@ -353,6 +354,13 @@
             <button type="button" role="tab" class="demo__tab" id="dt-firma" aria-controls="dp-firma" aria-selected="false" tabindex="-1" data-demo="firma">
               <span class="demo__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19c3-1 4-6 7-6s2 4 5 4 3-3 4-4"/><path d="M4 21h16"/></svg></span><span>Firma electrónica</span><i class="demo__bar" aria-hidden="true"></i>
             </button>
+          </div>
+          <ul class="demo__perks" aria-label="Beneficios">
+            <li><b>Un solo registro por paciente</b><span>Sus datos se cargan una vez y acompañan cada cita, cobro e informe.</span></li>
+            <li><b>Nadie pasa sin pagar</b><span>El cobro queda verificado antes de la consulta.</span></li>
+            <li><b>Informes con tu imagen</b><span>Récipes, órdenes e informes con el membrete de tu centro.</span></li>
+            <li><b>Desde cualquier dispositivo</b><span>Computadora, tablet o celular, sin instalar nada.</span></li>
+          </ul>
           </div>
           <div class="demo__stage">
           <div class="demo__panel is-on" role="tabpanel" id="dp-agenda" aria-labelledby="dt-agenda">
@@ -474,26 +482,33 @@
           <h2 class="h2 reveal">Un plan para cada tamaño <span class="hl">de operación.</span></h2>
           <p class="dv-sub reveal">Activas solo los módulos que usas hoy. Te enviamos una cotización clara y por escrito.</p>
         </div>
-        <div class="tiers">
-          <article class="tier reveal">
-            <p class="tier__name">Médico independiente</p>
-            <p class="tier__for">Para el médico que atiende por su cuenta.</p>
-            <ul><li>Agenda propia</li><li>Historia clínica y récipe</li><li>Firma electrónica con PIN</li><li>Presupuestos de cirugía</li></ul>
-            <a class="btn btn--dark btn--block" href="./?para=medico" data-aud-go="medico" data-cta="planes-medico">Ver plan y precio</a>
-          </article>
-          <article class="tier tier--hot reveal" style="--d:60ms">
-            <p class="tier__name">Consultorio o centro médico</p>
-            <p class="tier__for">Para equipos con varios médicos y recepción.</p>
-            <ul><li>Agenda con capacidad por médico</li><li>Recepción, turnos y signos vitales</li><li>Cobro verificado antes de atender</li><li>Documentos con tu imagen</li></ul>
-            <a class="btn btn--lime btn--block" href="#diagnostico" data-cta="cotizar-centro" data-cotizar="Consultorio o centro">Cotizar</a>
-          </article>
-          <article class="tier reveal" style="--d:120ms">
-            <p class="tier__name">Clínica o institución</p>
-            <p class="tier__for">Para operaciones con varias áreas y sedes.</p>
-            <ul><li>Ventas, Recepción, Consulta y Admisión</li><li>Presupuestos con seguimiento por área</li><li>Tablero gerencial y reportes</li><li>Permisos por rol y bitácora</li></ul>
-            <a class="btn btn--dark btn--block" href="#diagnostico" data-cta="cotizar-clinica" data-cotizar="Clínica o institución">Cotizar</a>
-          </article>
+        <div class="ent reveal">
+          <div class="ent__intro">
+            <p class="ent__kicker">aoraMedical Enterprise</p>
+            <h3 class="ent__title">La tecnología que tu clínica o centro médico necesita <span class="hl">para crecer.</span></h3>
+            <p class="ent__sub">Soluciones modulares diseñadas para clínicas, hospitales y centros médicos.</p>
+            <ul class="ent__list">
+              <li>Módulos adaptados a tu clínica o centro médico</li>
+              <li>Gestión centralizada de operaciones</li>
+              <li>Implementación y acompañamiento</li>
+              <li>Infraestructura escalable</li>
+            </ul>
+          </div>
+          <div class="ent__offer">
+            <span class="ent__promo">Precio de lanzamiento</span>
+            <p class="ent__from">Planes para clínicas y centros médicos desde</p>
+            <p class="ent__price"><b>$349,99</b><span>/mes + IVA</span></p>
+            <p class="ent__catch">Quien llega primero, paga menos: tarifa promocional por tiempo limitado.</p>
+            <p class="ent__fine">Equivalente mensual aproximado con contratación anual. Sujeto a los módulos contratados.</p>
+            <a class="btn btn--lime btn--lg btn--block" href="#diagnostico" data-cta="cotizar-enterprise">Solicitar una demostración personalizada</a>
+            <p class="ent__foot">Conoce cómo aoraMedical puede optimizar tu clínica o centro médico.</p>
+          </div>
         </div>
+        <div class="small-unit reveal">
+          <p><b>¿Tu unidad médica tiene 5 doctores o menos?</b> Tenemos precios especiales para ti, contáctanos y descúbrelos.</p>
+          <a class="btn btn--dark js-wa" href="#" data-cta="clinica-5-doctores">Contáctanos</a>
+        </div>
+        <p class="plan-legal plan-legal--light reveal">Precio en dólares estadounidenses, más IVA. ¿Trabajas solo? <a href="./?para=medico" data-aud-go="medico">Mira el plan para médicos independientes</a>.</p>
       </div>
     </section>
 
@@ -566,8 +581,8 @@
         </div>
 
         <div class="aora-band reveal">
-          <div class="aora-band__brand"><img src="/brand/aora.svg" width="457" height="112" alt="Aora" loading="lazy" /></div>
-          <p><b>aoraMedical</b> es un sistema modular desarrollado por <b>Aora</b>, una empresa que transforma complejidad operativa en tranquilidad.</p>
+          <div class="aora-band__brand"><span class="logo-shine logo-shine--aora"><img src="/brand/aora.svg" width="457" height="112" alt="Aora" loading="lazy" /></span></div>
+          <p><b>aoraMedical</b> es un sistema modular desarrollado por <b>Aora</b>, una empresa dedicada a transformar la complejidad operativa en tranquilidad y procesos óptimos.</p>
           <img class="aora-band__seal" src="/brand/sello-sistemas-modulares.png" width="479" height="480" alt="Sello: sistemas modulares" loading="lazy" />
         </div>
 
@@ -727,7 +742,7 @@
       <div class="wrap lp-hc">
         <p class="lp-badge reveal"><span class="dot"></span>Plan para médicos independientes · $59,99 al mes + IVA</p>
         <h1 class="lp-hc__title lp-rot reveal" style="--d:80ms" id="mdRot">
-          <span class="lp-rot__item is-on">La medicina es <span class="aora-word">Aora</span>. Toda tu operación médica <span class="hl">en un solo lugar.</span></span>
+          <span class="lp-rot__item is-on">La medicina es <span class="aora-word">Aora.</span><br class="br-lg" /> Toda tu operación médica <br class="br-lg" /><span class="hl">en un solo lugar.</span></span>
           <span class="lp-rot__item" aria-hidden="true">Por el precio de una consulta al mes, tienes tu consultorio completo <span class="hl">en tu celular.</span></span>
         </h1>
         <p class="lp-hc__lead reveal" style="--d:160ms">Tienes dos accesos: el tuyo, para historias, récipes e informes firmados con tu PIN, y el de tu secretaria, para agendar, cobrar y armar presupuestos. ¿Trabajas sin secretaria? Lo haces tú mismo. Desde la computadora, la tablet o el celular, sin instalar nada.</p>
@@ -736,7 +751,7 @@
           <a class="lp-link" href="#md-demo">Ver cómo funciona ↓</a>
         </div>
         <p class="lp-micro reveal" style="--d:280ms">+ IVA · Sin costo de instalación · Soporte 24 horas</p>
-        <a class="md-promo reveal" style="--d:320ms" href="#md-precio" data-cta="md-hero-promo"><b>Promo</b><span>Paga 2 meses y el tercero es gratis</span><i aria-hidden="true">→</i></a>
+        <a class="md-promo reveal" style="--d:320ms" href="#md-precio" data-cta="md-hero-promo"><b>Trimestral</b><span>$159,99 cada 3 meses: equivale a $53,33 al mes</span><i aria-hidden="true">→</i></a>
       </div>
       <div class="wrap lp-hc__stage">
         <figure class="hero__visual md-shot reveal" style="--d:200ms" aria-label="Pantalla real de aoraMedical: consulta con diagnóstico y récipe">
@@ -800,6 +815,7 @@
           <p class="testi__sub reveal">Grabado en el sistema real, con una médica, su secretaria y una paciente ficticia.</p>
         </div>
         <div class="demo__box reveal" data-demo-box>
+          <div class="demo__side">
           <div class="demo__tabs" role="tablist" aria-label="Lo que haces con aoraMedical, en video">
             <button type="button" role="tab" class="demo__tab is-on" id="mdt-agenda" aria-controls="mdp-agenda" aria-selected="true" data-demo="md-agenda">
               <span class="demo__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Tu agenda</span><i class="demo__bar" aria-hidden="true"></i>
@@ -816,6 +832,13 @@
             <button type="button" role="tab" class="demo__tab" id="mdt-presupuesto" aria-controls="mdp-presupuesto" aria-selected="false" tabindex="-1" data-demo="md-presupuesto">
               <span class="demo__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span>Presupuesto de cirugía</span><i class="demo__bar" aria-hidden="true"></i>
             </button>
+          </div>
+          <ul class="demo__perks" aria-label="Beneficios">
+            <li><b>Tu consultorio en el celular</b><span>Atiendes desde la computadora, la tablet o el teléfono.</span></li>
+            <li><b>Documentos con tu membrete</b><span>Récipes, informes y órdenes firmados con tu PIN.</span></li>
+            <li><b>Historia clínica con CIE-10</b><span>Todo el historial del paciente, ordenado y legible.</span></li>
+            <li><b>Soporte 24 horas</b><span>Si algo no funciona, te respondemos.</span></li>
+          </ul>
           </div>
           <div class="demo__stage">
             <div class="demo__panel is-on" role="tabpanel" id="mdp-agenda" aria-labelledby="mdt-agenda">
@@ -940,32 +963,32 @@
           <p class="testi__sub reveal">Un solo plan, todo incluido. Tú eliges cómo pagarlo.</p>
         </div>
         <div class="plans plans--3">
-          <article class="plan-card plan-card--hot reveal">
-            <span class="plan-card__tag">Promo de bienvenida</span>
-            <p class="plan-card__name">Trimestral</p>
-            <p class="plan-card__deal">Paga 2 meses. El tercero, gratis.</p>
-            <p class="plan-card__price"><b>$119,98</b><span>/3 meses + IVA</span></p>
-            <p class="plan-card__note">Equivale a <b>$39,99 al mes</b> en tus primeros 3 meses.</p>
-            <a class="btn btn--lime btn--block" href="#md-activar" data-plan="Trimestral (promo)" data-cta="md-plan-trimestral">Aprovechar la promo</a>
-            <p class="plan-card__fine">Desde el 4.º mes pagas $59,99/mes + IVA.<br />Válida solo para tu primera compra.</p>
-          </article>
-          <article class="plan-card plan-card--main reveal" style="--d:80ms">
+          <article class="plan-card plan-card--main reveal">
             <span class="plan-card__tag plan-card__tag--main">Sin permanencia</span>
             <p class="plan-card__name">Mensual</p>
             <p class="plan-card__deal">Por el precio de una consulta.</p>
             <p class="plan-card__price"><b>$59,99</b><span>/mes + IVA</span></p>
-            <p class="plan-card__note">Pagas mes a mes. Cancelas cuando quieras.</p>
-            <a class="btn btn--petrol btn--block" href="#md-activar" data-plan="Mensual" data-cta="md-plan-mensual">Empezar con el plan mensual</a>
-            <p class="plan-card__fine">Todo incluido: tu usuario, el de tu secretaria y soporte 24 horas.</p>
+            <p class="plan-card__note">Paga mes a mes. Cancela cuando quieras.</p>
+            <a class="btn btn--petrol btn--block" href="#md-activar" data-plan="Mensual" data-cta="md-plan-mensual">Empezar ahora</a>
+            <p class="plan-card__fine">Todos los beneficios. Sin permanencia.</p>
+          </article>
+          <article class="plan-card plan-card--hot reveal" style="--d:80ms">
+            <span class="plan-card__tag">Pago inteligente</span>
+            <p class="plan-card__name">Trimestral</p>
+            <p class="plan-card__deal">Tres meses. Un solo pago.</p>
+            <p class="plan-card__price"><b>$159,99</b><span>/3 meses + IVA</span></p>
+            <p class="plan-card__note">Equivale a <b>$53,33 al mes.</b> Ahorras $19,98.</p>
+            <a class="btn btn--lime btn--block" href="#md-activar" data-plan="Trimestral" data-cta="md-plan-trimestral">Elegir plan trimestral</a>
+            <p class="plan-card__fine">Menos pagos, mayor comodidad.</p>
           </article>
           <article class="plan-card plan-card--soft reveal" style="--d:160ms">
-            <span class="plan-card__tag plan-card__tag--soft">2 meses gratis</span>
+            <span class="plan-card__tag plan-card__tag--soft">Máximo ahorro</span>
             <p class="plan-card__name">Anual</p>
-            <p class="plan-card__deal">Paga 10 meses. Usas 12.</p>
-            <p class="plan-card__price"><b>$599,90</b><span>/año + IVA</span></p>
-            <p class="plan-card__note">Equivale a <b>$49,99 al mes</b>. Ahorras $119,98.</p>
-            <a class="btn btn--outline btn--block" href="#md-activar" data-plan="Anual" data-cta="md-plan-anual">Elegir el plan anual</a>
-            <p class="plan-card__fine">Un solo pago por 12 meses de servicio.</p>
+            <p class="plan-card__deal">Un año completo al mejor precio.</p>
+            <p class="plan-card__price"><b>$599,99</b><span>/año + IVA</span></p>
+            <p class="plan-card__note">Equivale a <b>$50,00 al mes.</b> Ahorras $119,89.</p>
+            <a class="btn btn--outline btn--block" href="#md-activar" data-plan="Anual" data-cta="md-plan-anual">Elegir plan anual</a>
+            <p class="plan-card__fine">12 meses de servicio con un solo pago.</p>
           </article>
         </div>
         <ul class="plan-incl reveal">
@@ -990,7 +1013,7 @@
           <figure class="md-quote reveal">
             <span class="stars" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg></span>
             <blockquote>«El récipe y el informe salen de la misma consulta, así que termino más rápido y ese tiempo se lo dedico a mis pacientes.»</blockquote>
-            <figcaption class="tcard__who"><span class="tcard__av">CC</span><div><b>Dr. César Chacón</b><span>Traumatólogo · usa aoraMedical en Clínica Ozanam</span></div></figcaption>
+            <figcaption class="tcard__who"><span class="tcard__av">CC</span><div><b>Dr. César Chacón</b><span>Traumatólogo</span></div></figcaption>
           </figure>
           <figure class="md-quote md-quote--light reveal" style="--d:80ms">
             <span class="stars" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8 4.9 17.5l1-5.7-4.1-4 5.7-.8z"/></svg></span>
@@ -1007,8 +1030,8 @@
         </div>
 
         <div class="aora-band reveal">
-          <div class="aora-band__brand"><img src="/brand/aora.svg" width="457" height="112" alt="Aora" loading="lazy" /></div>
-          <p><b>aoraMedical</b> es un sistema modular desarrollado por <b>Aora</b>, una empresa que transforma complejidad operativa en tranquilidad.</p>
+          <div class="aora-band__brand"><span class="logo-shine logo-shine--aora"><img src="/brand/aora.svg" width="457" height="112" alt="Aora" loading="lazy" /></span></div>
+          <p><b>aoraMedical</b> es un sistema modular desarrollado por <b>Aora</b>, una empresa dedicada a transformar la complejidad operativa en tranquilidad y procesos óptimos.</p>
           <img class="aora-band__seal" src="/brand/sello-sistemas-modulares.png" width="479" height="480" alt="Sello: sistemas modulares" loading="lazy" />
         </div>
 
@@ -1020,7 +1043,7 @@
             <details class="reveal" name="mdfaq"><summary>¿Tengo que instalar algo?</summary><p>No. Entras desde el navegador de tu computadora, tablet o celular. Si quieres, lo instalas como app sin pasar por una tienda.</p></details>
             <details class="reveal" name="mdfaq"><summary>¿Mis historias clínicas son privadas?</summary><p>Sí. Tu información está separada de la de cualquier otro médico o institución. Las historias, récipes e informes los gestionas tú desde tu usuario de médico, y puedes marcar una consulta como confidencial.</p></details>
             <details class="reveal" name="mdfaq"><summary>¿El récipe y el informe salen con mi membrete y mi firma?</summary><p>Sí. Configuramos tu membrete, tu CM, tu MPPS y tu firma. Cada documento se firma con tu PIN.</p></details>
-            <details class="reveal" name="mdfaq"><summary>¿Cómo funcionan la promo trimestral y el plan anual?</summary><p>Trimestral: pagas 2 meses ($119,98 + IVA) y usas 3. Desde el 4.º mes pagas el precio normal, $59,99 al mes + IVA. La promo aplica solo a tu primera compra. Anual: pagas 10 meses ($599,90 + IVA) y usas 12, así que te quedan 2 meses gratis.</p></details>
+            <details class="reveal" name="mdfaq"><summary>¿Cómo funcionan el plan trimestral y el anual?</summary><p>Trimestral: pagas $159,99 + IVA por 3 meses, que equivale a $53,33 al mes y te ahorra $19,98. Anual: pagas $599,99 + IVA por 12 meses, que equivale a $50,00 al mes y te ahorra $119,89 frente al plan mensual.</p></details>
             <details class="reveal" name="mdfaq"><summary>¿Cómo pago?</summary><p>En bolívares a la tasa oficial del BCV del día. Te enviamos los datos de pago cuando activas tu plan.</p></details>
             <details class="reveal" name="mdfaq"><summary>¿Puedo cancelar?</summary><p>Sí. En el plan mensual pagas mes a mes y cancelas cuando quieras.</p></details>
             <details class="reveal" name="mdfaq"><summary>¿Y si después tengo asistente o abro un centro?</summary><p>aoraMedical crece contigo. Pasas a la versión para consultorios y centros, con tus pacientes y tu historia intactos.</p></details>
@@ -1040,7 +1063,7 @@
           <ul class="why reveal">
             <li>Por el precio de una consulta al mes: $59,99 + IVA.</li>
             <li>Incluye tu usuario de médico y el de tu secretaria.</li>
-            <li>Promo trimestral: pagas 2 meses y el tercero es gratis. Anual: 2 meses gratis.</li>
+            <li>Trimestral: $159,99 (equivale a $53,33 al mes). Anual: $599,99 (equivale a $50,00 al mes).</li>
             <li>Sin costo de instalación y con soporte 24 horas.</li>
             </ul>
           <div class="md-next reveal">
@@ -1069,8 +1092,8 @@
               <div class="fld"><span id="lblPlan">Plan</span>
                 <div class="opts" role="radiogroup" aria-labelledby="lblPlan">
                   <label><input type="radio" name="plan" value="Mensual" checked /><span>Mensual · $59,99</span></label>
-                  <label><input type="radio" name="plan" value="Trimestral (promo)" /><span>Trimestral · 3.er mes gratis</span></label>
-                  <label><input type="radio" name="plan" value="Anual" /><span>Anual · 2 meses gratis</span></label>
+                  <label><input type="radio" name="plan" value="Trimestral" /><span>Trimestral · $159,99</span></label>
+                  <label><input type="radio" name="plan" value="Anual" /><span>Anual · $599,99</span></label>
                 </div>
               </div>
               <label class="fld"><span>Correo electrónico <small>(opcional)</small></span><input name="correo" type="email" autocomplete="email" /></label>

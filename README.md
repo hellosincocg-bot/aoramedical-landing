@@ -6,8 +6,8 @@ Landing comercial de aoraMedical (sistema modular desarrollado por Aora) para m�
 
 | Versión | URL | Conversión |
 | --- | --- | --- |
-| General (consultorios, centros y clínicas) | `/` | Botón **Cotizar** y Diagnóstico Operativo. No muestra precio. |
-| Médico independiente | `/medico` o `/?para=medico` | Plan de **$59,99/mes + IVA**; promo trimestral (paga 2 meses, el tercero gratis: $119,98; desde el 4.º mes $59,99/mes) y plan anual ($599,90: 10 meses pagados, 2 gratis; equivale a $49,99/mes). Formulario de activación. |
+| General (consultorios, centros y clínicas) | `/` | Botón **Cotizar** y Diagnóstico Operativo. Muestra «aoraMedical Enterprise» con planes institucionales desde $349,99/mes + IVA (equivalente con contratación anual). |
+| Médico independiente | `/medico` o `/?para=medico` | Plan de **$59,99/mes + IVA**; plan trimestral ($159,99: equivale a $53,33/mes) y plan anual ($599,99: equivale a $50,00/mes). Formulario de activación. |
 
 - El selector «Para médicos / Para centros y clínicas» de la barra y el botón «Médico independiente» del hero cambian todo el cuerpo de la página.
 - Para anuncios dirigidos a médicos, usa directamente `https://TU-DOMINIO/medico` (con tus parámetros `utm_`).
