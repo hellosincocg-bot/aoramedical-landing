@@ -1826,3 +1826,6 @@ body { background: #082a3f; }
 .ent__kicker { color: #fff; }
 .ent__promo { background: #fff; color: var(--navy); }
 .ent::after { background: radial-gradient(circle, rgba(174, 208, 201, .14), transparent 65%); }
+.demo__perks { gap: 12px; padding-top: 18px; }
+.demo__perks li { padding-left: 24px; }
+.demo__perks li::before { top: 5px; }

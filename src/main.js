@@ -189,7 +189,7 @@ function setProfile(p, source) {
 }
 chips.forEach((c) => c.addEventListener('click', () => {
   setProfile(c.dataset.profile, 'hero');
-  if (!c.dataset.audGo) showToast('Listo. Adaptamos los beneficios a tu caso.');
+  if (!c.dataset.audGo) showToast('Listo. Lo tendremos en cuenta para tu diagnóstico.');
 }));
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => setProfile(t.dataset.profile, 'pestanas'));
