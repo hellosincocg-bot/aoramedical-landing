@@ -1859,3 +1859,12 @@ body { background: #082a3f; }
 .ent { background: var(--g5); }
 .ent::after { display: none; }
 .small-unit { background: var(--g11); }
+
+
+/* Efecto de marca (ChatGPT): el logo del encabezado respira suave y un brillo blanco lo recorre sin parar */
+.nav__brand::after { background-image: linear-gradient(105deg, transparent 30%, rgba(255, 253, 238, .0) 38%, rgba(255, 255, 255, .95) 50%, rgba(255, 253, 238, .0) 62%, transparent 70%) !important;
+  background-size: 280% 100% !important; animation: logoShineGpt 3.2s cubic-bezier(.4, 0, .2, 1) .6s infinite !important; }
+.nav__brand img { animation: logoBreath 3.2s ease-in-out infinite; }
+@keyframes logoShineGpt { 0% { background-position: 135% 0; } 70%, 100% { background-position: -35% 0; } }
+@keyframes logoBreath { 0%, 100% { opacity: 1; } 50% { opacity: .86; } }
+@media (prefers-reduced-motion: reduce) { .nav__brand::after { display: block !important; } .nav__brand img { animation: logoBreath 3.2s ease-in-out infinite; } }
