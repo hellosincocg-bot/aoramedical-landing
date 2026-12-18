@@ -2051,3 +2051,11 @@ body { background: #082a3f; }
 .md-duo .md-duo__phone { padding: 5px; background: linear-gradient(145deg, #f4f6f8, #d5dce1); border-radius: 34px; box-shadow: 0 0 0 1px rgba(9,50,74,.10), 0 38px 70px -32px rgba(0,10,20,.7); }
 .md-duo .md-duo__phone img { border-radius: 29px; }
 .md-duo .md-float.float--a { left: 17% !important; }
+
+/* Pantallas del inicio sin marco: solo la captura con esquinas redondeadas y sombra */
+.md-duo .md-shot__frame.md-duo__laptop { padding: 0; background: transparent; border-radius: 16px; overflow: hidden; margin-bottom: 0; box-shadow: 0 40px 80px -34px rgba(0,10,20,.75), 0 0 0 1px rgba(255,255,255,.08); }
+.md-duo .md-shot__bar { display: none; }
+.md-duo .md-duo__laptop::after { display: none; }
+.md-duo .md-shot__frame img { border-radius: 16px; }
+.md-duo .md-duo__phone { padding: 0; background: transparent; border-radius: 28px; overflow: hidden; box-shadow: 0 38px 70px -30px rgba(0,10,20,.75), 0 0 0 1px rgba(255,255,255,.1); }
+.md-duo .md-duo__phone img { border-radius: 28px; }
