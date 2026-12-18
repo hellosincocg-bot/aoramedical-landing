@@ -1970,7 +1970,7 @@ body { background: #082a3f; }
 .day li:hover time { background: linear-gradient(90deg, #b9e5fb, #6cb6ee); color: var(--sky-ink); transform: scale(1.08); transform-origin: left center; }
 .md-guar li:hover > span { transform: rotate(-8deg) scale(1.14); background: linear-gradient(135deg, #b9e5fb, #6cb6ee); color: var(--sky-ink); }
 .plan-card:hover { transform: translateY(-10px); }
-.result:hover .result__n, .tech:hover svg { transform: scale(1.12); }
+.tech:hover svg { transform: scale(1.12); }
 .fx-card--dark:hover { box-shadow: 0 28px 54px -26px rgba(0,10,20,.7), 0 0 0 1px rgba(143,208,245,.4) !important; }
 @media (hover: none) { .fx-card:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fx-card:hover { transform: none; } .md-duo__phone { animation: none; } }
@@ -1992,7 +1992,7 @@ body { background: #082a3f; }
   background: #ffffff; color: var(--ink); border: 1px solid rgba(255,255,255,.7); border-radius: 30px;
   box-shadow: 0 40px 90px -36px rgba(0,20,35,.7), 0 0 0 8px rgba(255,255,255,.06);
 }
-.closing .lead .lead__step { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 6px 12px; border-radius: 999px; background: #e8f3f6; color: var(--petrol); font-family: var(--font-2); font-size: 11.5px; letter-spacing: .1em; }
+.closing .lead .lead__step { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 8px; padding: 6px 12px; border-radius: 999px; background: #e8f3f6; color: var(--petrol); font-family: var(--font-2); font-size: 11.5px; letter-spacing: .1em; }
 .closing .lead .lead__progress { background: #e3edf0; }
 .closing .lead .lead__progress span { background: linear-gradient(90deg, #1b6f81, var(--sky)); }
 .closing .lead .lead__fs legend { color: var(--ink); font-size: 26px; }
@@ -2030,3 +2030,11 @@ body { background: #082a3f; }
 /* Botones claros del formulario → azul de marca */
 .closing .lead .btn--light, .lead .btn--light { background: linear-gradient(135deg, #b9e5fb 0%, #8fd0f5 48%, #6cb6ee 100%); color: var(--sky-ink); font-weight: 700; box-shadow: 0 14px 30px -14px rgba(108,182,238,.7); }
 .btn--light.btn--lg[data-cta], .btn--light[data-cta] { background: linear-gradient(135deg, #b9e5fb 0%, #8fd0f5 48%, #6cb6ee 100%); color: var(--sky-ink); }
+
+/* Firma electrónica: a la izquierda, sin tapar el celular */
+.md-duo .float--b { left: -22px; right: auto; top: auto; bottom: 64px; }
+.md-duo .float--a { right: auto; left: 8%; top: -18px; }
+@media (max-width: 760px) { .md-duo .float--b { left: 0; bottom: 8px; } .md-duo .float--a { left: 4%; } }
+.md-duo .md-float.float--b { left: -28px !important; right: auto !important; top: auto !important; bottom: 54px !important; }
+.md-duo .md-float.float--a { left: 6% !important; right: auto !important; top: -22px !important; }
+@media (max-width: 760px) { .md-duo .md-float.float--b { left: 0 !important; bottom: 6px !important; } }

@@ -596,14 +596,46 @@ onScroll();
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1) Partículas que se conectan en el fondo de cada hero
+  // 1) Constelaciones con forma de estetoscopio, píldora, cruz médica y latido, más puntos que se conectan
+  const circ = (cx, cy, r, n, a0 = 0) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(a0 + (i / n) * 6.2832), cy + r * Math.sin(a0 + (i / n) * 6.2832)]);
+  const SHAPES = {
+    steto: (() => {
+      const p = [[.12, 0], [.16, .17], [.26, .33], [.5, .46], [.88, 0], [.84, .17], [.74, .33], [.5, .6], [.5, .76], [.62, .88]];
+      const ring = circ(.62, .88, .16, 7, 1.2);
+      const pts = p.concat(ring);
+      const e = [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6], [6, 7], [3, 7], [7, 8], [8, 9], [9, 10]];
+      for (let i = 0; i < 7; i++) e.push([10 + i, 10 + ((i + 1) % 7)]);
+      return { pts, e, w: 1, h: 1 };
+    })(),
+    pill: (() => {
+      const pts = [[.22, .3], [.5, .3], [.78, .3], [.92, .38], [.96, .5], [.92, .62], [.78, .7], [.5, .7], [.22, .7], [.08, .62], [.04, .5], [.08, .38]];
+      const e = []; for (let i = 0; i < 12; i++) e.push([i, (i + 1) % 12]); e.push([1, 7]);
+      return { pts, e, w: 1, h: 1 };
+    })(),
+    cross: (() => {
+      const pts = [[.35, 0], [.65, 0], [.65, .35], [1, .35], [1, .65], [.65, .65], [.65, 1], [.35, 1], [.35, .65], [0, .65], [0, .35], [.35, .35]];
+      const e = []; for (let i = 0; i < 12; i++) e.push([i, (i + 1) % 12]);
+      return { pts, e, w: 1, h: 1 };
+    })(),
+    pulse: (() => {
+      const pts = [[0, .5], [.22, .5], [.3, .3], [.38, .5], [.46, .5], [.54, .85], [.64, .05], [.72, .5], [.8, .5], [.86, .42], [.92, .5], [1, .5]];
+      const e = []; for (let i = 0; i < 11; i++) e.push([i, i + 1]);
+      return { pts, e, w: 1, h: 1 };
+    })(),
+  };
+  // posición (fracción del hero), tamaño relativo, giro, forma
+  const LAYOUT = [
+    ['steto', .11, .30, 1.0, -.15], ['pill', .90, .22, .85, .7], ['cross', .91, .58, .5, 0],
+    ['pill', .08, .72, .7, -.6], ['pulse', .80, .86, 1.1, 0], ['steto', .93, .90, .6, .35], ['cross', .07, .52, .38, 0],
+  ];
+
   $$('.hero__bg').forEach((bg) => {
     const cv = document.createElement('canvas');
     cv.className = 'hero__fx';
     cv.setAttribute('aria-hidden', 'true');
     bg.appendChild(cv);
     const ctx = cv.getContext('2d');
-    let w = 0, h = 0, pts = [], raf = 0, visible = true;
+    let w = 0, h = 0, pts = [], shapes = [], raf = 0, visible = true, t0 = 0;
     const mouse = { x: -999, y: -999 };
     const size = () => {
       const r = bg.getBoundingClientRect();
@@ -611,13 +643,27 @@ onScroll();
       w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.max(24, Math.min(70, Math.round((w * h) / 26000)));
+      const n = Math.max(26, Math.min(70, Math.round((w * h) / 24000)));
       pts = Array.from({ length: n }, () => ({
-        x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 1.8,
-        vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+        x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 1.5,
+        vx: (Math.random() - .5) * .34, vy: (Math.random() - .5) * .34, a: .3 + Math.random() * .3,
       }));
+      const base = Math.max(100, Math.min(200, w * .15));
+      const list = w < 700 ? LAYOUT.filter((_, i) => i < 4 && i !== 3) : LAYOUT;
+      shapes = list.map(([k, fx, fy, sc, rot], i) => ({ d: SHAPES[k], x: fx * w, y: fy * h, s: base * sc, rot, ph: i * 1.7, k }));
     };
-    const draw = () => {
+    // posiciones de los nodos de cada constelación en este instante
+    const shapeNodes = (sh, t) => {
+      const sway = Math.sin(t * .00021 + sh.ph) * 34, bob = Math.cos(t * .00017 + sh.ph * 1.3) * 26;
+      const rot = sh.rot + Math.sin(t * .00014 + sh.ph) * .22;
+      const cs = Math.cos(rot), sn = Math.sin(rot);
+      return sh.d.pts.map(([px, py], i) => {
+        const x = (px - .5) * sh.s, y = (py - .5) * sh.s;
+        const tw = Math.sin(t * .0011 + i * 1.7 + sh.ph) * 2.2;
+        return { x: sh.x + sway + x * cs - y * sn + tw, y: sh.y + bob + x * sn + y * cs + tw * .8, r: 1.7, a: .38 + .12 * Math.sin(t * .0016 + i + sh.ph), sh: true };
+      });
+    };
+    const draw = (t = 0) => {
       ctx.clearRect(0, 0, w, h);
       for (const p of pts) {
         p.x += p.vx; p.y += p.vy;
@@ -626,21 +672,36 @@ onScroll();
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 14000) { const f = (1 - d2 / 14000) * .9; p.x += dx * f * .02; p.y += dy * f * .02; }
       }
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-          if (d2 < 15000) {
-            ctx.strokeStyle = `rgba(143,208,245,${(1 - d2 / 15000) * .22})`;
-            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const all = pts.slice(), edges = [];
+      for (const sh of shapes) {
+        const N = shapeNodes(sh, t), base = all.length;
+        all.push(...N);
+        for (const [a, b] of sh.d.e) edges.push([base + a, base + b]);
+      }
+      // red de estrellas: todo lo cercano se conecta, también con las constelaciones
+      ctx.lineWidth = 1;
+      for (let i = 0; i < all.length; i++) {
+        const a = all[i];
+        for (let j = i + 1; j < all.length; j++) {
+          const b = all[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 15500) {
+            ctx.strokeStyle = `rgba(110,182,238,${(1 - d2 / 15500) * .17})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        ctx.fillStyle = 'rgba(190,232,252,.75)';
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+      }
+      // líneas propias de cada figura: solo un poco más visibles que la red
+      ctx.strokeStyle = 'rgba(110,182,238,.26)';
+      ctx.beginPath();
+      for (const [a, b] of edges) { ctx.moveTo(all[a].x, all[a].y); ctx.lineTo(all[b].x, all[b].y); }
+      ctx.stroke();
+      for (const p of all) {
+        ctx.fillStyle = `rgba(143,208,245,${p.a})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
       }
       if (!reduce && visible) raf = requestAnimationFrame(draw);
     };
-    const start = () => { cancelAnimationFrame(raf); size(); draw(); };
+    const start = () => { cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw); };
     start();
     window.addEventListener('resize', () => { clearTimeout(start.t); start.t = setTimeout(start, 200); });
     bg.parentElement.addEventListener('pointermove', (e) => { const r = bg.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
