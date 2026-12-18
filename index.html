@@ -47,7 +47,7 @@
           <button type="button" data-aud-go="medico" aria-pressed="false">Para médicos</button>
           <button type="button" data-aud-go="general" aria-pressed="true">Para centros y clínicas</button>
         </div>
-        <a class="nav__cta" href="#diagnostico" data-cta="nav-cotizar" data-aud-show="general">Cotizar</a>
+        <a class="nav__cta nav__cta--lime" href="#diagnostico" data-cta="nav-cotizar" data-aud-show="general">Cotizar</a>
         <a class="nav__cta nav__cta--lime" href="#md-precio" data-cta="md-nav" data-aud-show="medico">$59,99/mes</a>
         <button class="nav__toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="menuSheet" aria-label="Abrir menú">
           <span></span><span></span>
@@ -99,7 +99,7 @@
         </h1>
         <p class="lp-hc__lead reveal" style="--d:160ms">aoraMedical une agenda, pacientes, cobros, consulta médica y gestión en una sola plataforma. En una sesión de diagnóstico sin costo te mostramos dónde tu operación pierde tiempo e ingresos, y cómo recuperarlos.</p>
         <div class="lp-hc__actions reveal" style="--d:240ms">
-          <a class="btn btn--light btn--lg" href="#diagnostico" data-cta="hero">Agendar mi diagnóstico sin costo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+          <a class="btn btn--lime btn--lg" href="#diagnostico" data-cta="hero">Agendar mi diagnóstico sin costo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
           <a class="lp-link" href="#demo">Ver cómo funciona ↓</a>
         </div>
         <p class="lp-micro reveal" style="--d:280ms">45 minutos · Por videollamada o presencial · Te llevas un resumen con tus 3 prioridades</p>
@@ -307,14 +307,14 @@
         </div>
         <div class="dv-stage reveal" aria-label="aoraMedical en laptop, tablet y teléfono">
           <figure class="dv dv--laptop">
-            <div class="dv__screen"><span class="dv__dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/dispositivo-laptop.jpg" width="1400" height="875" alt="aoraMedical en laptop: inicio de Coordinación con las operaciones del día y la agenda de hoy" loading="lazy" /></div>
+            <div class="dv__screen"><span class="dv__dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/dispositivo-laptop.jpg" width="1400" height="875" alt="aoraMedical en laptop: gestión de asesoras con las citas del día" loading="lazy" /></div>
             <div class="dv__base" aria-hidden="true"></div>
           </figure>
           <figure class="dv dv--tablet">
-            <div class="dv__screen"><img src="/img/dispositivo-tablet.jpg" width="1100" height="764" alt="aoraMedical en tablet: inicio de la agenda con el resumen del día y las citas de hoy" loading="lazy" /></div>
+            <div class="dv__screen"><img src="/img/dispositivo-tablet.jpg" width="1100" height="764" alt="aoraMedical en tablet: agenda semanal con las citas de la semana" loading="lazy" /></div>
           </figure>
           <figure class="dv dv--phone">
-            <div class="dv__screen"><img src="/img/dispositivo-mobile.jpg" width="520" height="1125" alt="aoraMedical en teléfono: pantalla de inicio de sesión" loading="lazy" /></div>
+            <div class="dv__screen"><img src="/img/dispositivo-mobile.jpg" width="520" height="1125" alt="aoraMedical en teléfono: gestión de citas del día" loading="lazy" /></div>
           </figure>
         </div>
         <ul class="dv-points reveal">
@@ -705,28 +705,35 @@
           <span class="lp-rot__item" aria-hidden="true">Por el precio de una consulta al mes, tienes tu consultorio completo <span class="hl">en tu celular.</span></span>
         </h1>
         <p class="lp-hc__lead reveal" style="--d:160ms">Tienes dos accesos: el tuyo, para historias, récipes e informes firmados con tu PIN, y el de tu secretaria, para agendar, cobrar y armar presupuestos. ¿Trabajas sin secretaria? Lo haces tú mismo. Desde la computadora, la tablet o el celular, sin instalar nada.</p>
-        <div class="lp-hc__actions reveal" style="--d:240ms">
-          <a class="btn btn--lime btn--lg" href="#md-precio" data-cta="md-hero">Activar mi plan por $59,99/mes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
-          <a class="lp-link" href="#md-demo">Ver cómo funciona ↓</a>
+        <div class="md-cta reveal" style="--d:240ms">
+          <div class="md-cta__row">
+            <a class="btn btn--lime btn--lg" href="#md-precio" data-cta="md-hero">Activar mi plan por $59,99/mes <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+            <a class="md-promo" href="#md-precio" data-cta="md-hero-promo"><b>Trimestral</b><span>$159,99 cada 3 meses · $53,33 al mes</span><i aria-hidden="true">→</i></a>
+          </div>
+          <ul class="md-cta__checks">
+            <li>+ IVA</li><li>Sin costo de instalación</li><li>Soporte 24 horas</li>
+            <li><a class="lp-link" href="#md-demo">Ver cómo funciona ↓</a></li>
+          </ul>
         </div>
-        <p class="lp-micro reveal" style="--d:280ms">+ IVA · Sin costo de instalación · Soporte 24 horas</p>
-        <a class="md-promo reveal" style="--d:320ms" href="#md-precio" data-cta="md-hero-promo"><b>Trimestral</b><span>$159,99 cada 3 meses: equivale a $53,33 al mes</span><i aria-hidden="true">→</i></a>
       </div>
       <div class="wrap lp-hc__stage">
-        <figure class="hero__visual md-shot reveal" style="--d:200ms" aria-label="Pantalla real de aoraMedical: Centro de módulos">
-          <div class="md-shot__frame">
-            <span class="md-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>aoraMedical · Centro de módulos</em></span>
-            <img src="/img/medico-consulta.jpg" width="1440" height="900" alt="Mi consulta en aoraMedical: sala de espera, consulta en curso y pacientes atendidos del médico" />
+        <figure class="hero__visual md-shot md-duo reveal" style="--d:200ms" aria-label="aoraMedical: la agenda en la computadora y la sala de espera en el celular">
+          <div class="md-shot__frame md-duo__laptop">
+            <span class="md-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>aoraMedical · Agenda</em></span>
+            <img src="/img/md-hero-agenda.jpg" width="1440" height="900" alt="Agenda de aoraMedical: calendario semanal con las citas del médico" />
+          </div>
+          <div class="md-duo__phone" aria-hidden="true">
+            <img src="/img/md-hero-movil.jpg" width="390" height="844" alt="" />
           </div>
           <div class="float float--a md-float" aria-hidden="true">
-            <span class="micro">Presupuesto de cirugía</span>
-            <strong>Artroscopia de rodilla · Aprobado</strong>
+            <span class="micro">Agenda</span>
+            <strong>Cita confirmada · 9:30 a. m.</strong>
           </div>
           <div class="float float--b md-float" aria-hidden="true">
             <span class="micro">Firma electrónica</span>
             <strong><span class="lock"></span>Récipe firmado con tu PIN</strong>
           </div>
-          <figcaption class="hero__caption">Pantalla real del sistema con datos de demostración.</figcaption>
+          <figcaption class="hero__caption">Pantallas reales del sistema con datos de demostración.</figcaption>
         </figure>
       </div>
     </section>
@@ -758,8 +765,8 @@
           <article class="mdp reveal" style="--d:120ms"><span class="pain__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></span><b>Pacientes que no vuelven</b><span>Sin seguimiento, el control se pierde y el paciente busca a otro médico.</span></article>
         </div>
         <div class="md-roi reveal">
-          <p><span>1 consulta recuperada al mes</span><b>=</b><span class="hl">tu plan pagado.</span></p>
-          <a class="btn btn--lime" href="#md-precio" data-cta="md-roi">Quiero recuperarla →</a>
+          <p>Con <span class="hl">un solo paciente más al mes,</span> aoraMedical ya se pagó.</p>
+          <a class="btn btn--lime" href="#md-precio" data-cta="md-roi">Ver los planes →</a>
         </div>
       </div>
     </section>
@@ -879,14 +886,14 @@
         </div>
         <div class="dv-stage md-dev__stage reveal" aria-label="aoraMedical en laptop, tablet y teléfono">
           <figure class="dv dv--laptop">
-            <div class="dv__screen"><span class="dv__dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/dispositivo-md-laptop.jpg" width="1400" height="875" alt="aoraMedical en laptop: Mi consulta del médico con su sala de espera y los pacientes del día" loading="lazy" /></div>
+            <div class="dv__screen"><span class="dv__dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="/img/dispositivo-md-laptop.jpg" width="1400" height="875" alt="aoraMedical en laptop: agenda médica semanal con las citas del consultorio" loading="lazy" /></div>
             <div class="dv__base" aria-hidden="true"></div>
           </figure>
           <figure class="dv dv--tablet">
-            <div class="dv__screen"><img src="/img/dispositivo-md-tablet.jpg" width="1100" height="764" alt="aoraMedical en tablet: inicio de la agenda con el resumen del día y las citas de hoy" loading="lazy" /></div>
+            <div class="dv__screen"><img src="/img/dispositivo-md-tablet.jpg" width="1100" height="764" alt="aoraMedical en tablet: agenda semanal con las citas de la semana" loading="lazy" /></div>
           </figure>
           <figure class="dv dv--phone">
-            <div class="dv__screen"><img src="/img/dispositivo-md-mobile.jpg" width="520" height="1125" alt="aoraMedical en teléfono: pantalla de inicio de sesión" loading="lazy" /></div>
+            <div class="dv__screen"><img src="/img/dispositivo-md-mobile.jpg" width="520" height="1125" alt="aoraMedical en teléfono: gestión de citas del día" loading="lazy" /></div>
           </figure>
         </div>
       </div>
@@ -1111,7 +1118,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z"/><path d="M8.6 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.5 2.4.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.2-.6 1.6-.5.4-1.2.7-1.9.6-1.3-.2-3-.9-4.4-2.3-1.5-1.4-2.3-3-2.5-4.2-.1-.9.2-1.6.7-2.3Z"/></svg>
   </a>
   <div class="mbar" id="mbar">
-    <a class="btn btn--light" href="#diagnostico" data-cta="barra-movil-cotizar" data-aud-show="general">Cotizar</a>
+    <a class="btn btn--lime" href="#diagnostico" data-cta="barra-movil-cotizar" data-aud-show="general">Cotizar</a>
     <a class="btn btn--lime" href="#md-precio" data-cta="md-barra-movil" data-aud-show="medico">Activar por $59,99/mes</a>
     <a class="mbar__wa js-wa" href="#" aria-label="WhatsApp" data-cta="barra-movil-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z"/></svg></a>
   </div>

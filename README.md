@@ -25,7 +25,7 @@ Edita el bloque `CONFIG` al inicio de `src/main.js`:
 
 | Clave | Qué poner | Si se deja vacío |
 | --- | --- | --- |
-| `WHATSAPP_NUMBER` | Configurado: `584149137107` | Los botones de WhatsApp llevan al formulario |
+| `WHATSAPP_NUMBER` | Configurado: `584242431484` | Los botones de WhatsApp llevan al formulario |
 | `AGENDA_URL` | Enlace de reserva (Calendly, Cal.com, Google Calendar) | El último paso confirma por WhatsApp |
 | `FORM_ENDPOINT` | URL que recibe el prospecto como JSON por POST (Google Apps Script, Formspree, Make, CRM) | El prospecto solo viaja por WhatsApp |
 

@@ -12,7 +12,7 @@ import './styles.css';
                     Si se deja vacío, el prospecto viaja solo por WhatsApp.
    ════════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  WHATSAPP_NUMBER: '584149137107',
+  WHATSAPP_NUMBER: '584242431484',
   AGENDA_URL: '',
   FORM_ENDPOINT: '',
   ROTATE_MS: 6000,
@@ -591,3 +591,75 @@ $$('.faq details').forEach((d) => d.addEventListener('toggle', () => {
 }));
 
 onScroll();
+
+/* ── Movimiento y vida: fondo del hero con partículas y efecto de luz en las tarjetas ── */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Partículas que se conectan en el fondo de cada hero
+  $$('.hero__bg').forEach((bg) => {
+    const cv = document.createElement('canvas');
+    cv.className = 'hero__fx';
+    cv.setAttribute('aria-hidden', 'true');
+    bg.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, pts = [], raf = 0, visible = true;
+    const mouse = { x: -999, y: -999 };
+    const size = () => {
+      const r = bg.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.max(24, Math.min(70, Math.round((w * h) / 26000)));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 1.8,
+        vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+      }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) { const f = (1 - d2 / 14000) * .9; p.x += dx * f * .02; p.y += dy * f * .02; }
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 15000) {
+            ctx.strokeStyle = `rgba(143,208,245,${(1 - d2 / 15000) * .22})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(190,232,252,.75)';
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill();
+      }
+      if (!reduce && visible) raf = requestAnimationFrame(draw);
+    };
+    const start = () => { cancelAnimationFrame(raf); size(); draw(); };
+    start();
+    window.addEventListener('resize', () => { clearTimeout(start.t); start.t = setTimeout(start, 200); });
+    bg.parentElement.addEventListener('pointermove', (e) => { const r = bg.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    bg.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      if (visible && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    }).observe(bg.parentElement);
+  });
+
+  // 2) Tarjetas con foco de luz que sigue al cursor
+  const SEL = '.mdp, .mdf, .day li, .md-guar li, .md-quote, .plan-card, .pain, .result, .tech, .tcard, .md-ask__card, .steps4 > *, .journey__panel';
+  $$(SEL).forEach((el) => el.classList.add('fx-card'));
+  $$('.tech, .tcard').forEach((el) => el.classList.add('fx-card--dark'));
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest && e.target.closest('.fx-card');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+})();
